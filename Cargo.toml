@@ -49,7 +49,7 @@ interprocess = { version = "2.2", default-features = false }
 etcetera = "0.11"
 clap = { version = "4.5", default-features = false, features = ["derive", "std", "help", "usage", "error-context"] }
 anstyle = "1.0"
-tabled = { version = "0.17", default-features = false, features = ["derive", "std"] }
+tabled = { version = "0.22", default-features = false, features = ["derive", "std"] }
 toml = "1.2"
 tracing = "0.1"
 tracing-subscriber = { version = "0.3", default-features = false, features = ["fmt", "env-filter", "ansi"] }
