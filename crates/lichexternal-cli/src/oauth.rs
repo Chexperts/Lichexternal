@@ -3,7 +3,7 @@
 //! Handles ephemeral loopback HTTP server, PKCE verifier/challenge generation,
 //! CSRF state protection, browser launch, authorization code capture, and token exchange.
 
-use anyhow::{bail, Context, Result};
+use anyhow::{Context, Result, bail};
 use oauth2::basic::BasicClient;
 use oauth2::reqwest::async_http_client;
 use oauth2::{
@@ -166,8 +166,7 @@ async fn listen_for_callback(
 
         if let (Some(auth_code), Some(incoming_state)) = (code, state) {
             if incoming_state != expected_state {
-                let html =
-                    "HTTP/1.1 400 Bad Request\r\nContent-Type: text/html; charset=utf-8\r\n\r\n\
+                let html = "HTTP/1.1 400 Bad Request\r\nContent-Type: text/html; charset=utf-8\r\n\r\n\
                     <html><body style='font-family:sans-serif;text-align:center;padding:50px;'>\
                     <h2 style='color:#e53e3e;'>CSRF Validation Failed</h2>\
                     <p>OAuth state mismatch. Request rejected for security.</p>\

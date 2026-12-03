@@ -214,7 +214,7 @@ impl Config {
     #[cfg(feature = "std")]
     #[must_use]
     pub fn default_config_path() -> Option<std::path::PathBuf> {
-        use etcetera::base_strategy::{choose_base_strategy, BaseStrategy};
+        use etcetera::base_strategy::{BaseStrategy, choose_base_strategy};
         let strategy = choose_base_strategy().ok()?;
         Some(
             strategy
@@ -234,11 +234,11 @@ impl Config {
         }
         #[cfg(not(windows))]
         {
-            use etcetera::base_strategy::{choose_base_strategy, BaseStrategy};
-            if let Ok(strategy) = choose_base_strategy() {
-                if let Some(runtime_dir) = strategy.runtime_dir() {
-                    return runtime_dir.join("lichexternal").join("lichextd.sock");
-                }
+            use etcetera::base_strategy::{BaseStrategy, choose_base_strategy};
+            if let Ok(strategy) = choose_base_strategy()
+                && let Some(runtime_dir) = strategy.runtime_dir()
+            {
+                return runtime_dir.join("lichexternal").join("lichextd.sock");
             }
             std::path::PathBuf::from("/tmp/lichextd.sock")
         }

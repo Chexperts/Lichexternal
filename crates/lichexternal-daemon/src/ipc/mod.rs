@@ -1,10 +1,10 @@
 //! Cross-platform local daemon IPC control server using `interprocess`.
 
-use interprocess::local_socket::traits::tokio::Listener as _;
 use interprocess::local_socket::ListenerOptions;
 use interprocess::local_socket::ToFsName;
 #[cfg(windows)]
 use interprocess::local_socket::ToNsName;
+use interprocess::local_socket::traits::tokio::Listener as _;
 use serde::{Deserialize, Serialize};
 use std::path::PathBuf;
 use std::sync::Arc;

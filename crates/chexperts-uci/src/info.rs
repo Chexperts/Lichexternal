@@ -89,23 +89,17 @@ pub fn parse_info<'a>(rest: &'a str, raw: &'a str) -> UciInfo<'a> {
                     info.multipv = Some(val);
                 }
             }
-            "score" => {
-                if let Some(score_type) = tokens.next() {
-                    match score_type {
-                        "cp" => {
-                            if let Some(val) = tokens.next().and_then(|v| i32::from_str(v).ok()) {
-                                info.score = Some(UciScore::Cp(val));
-                            }
-                        }
-                        "mate" => {
-                            if let Some(val) = tokens.next().and_then(|v| i32::from_str(v).ok()) {
-                                info.score = Some(UciScore::Mate(val));
-                            }
-                        }
-                        _ => {}
-                    }
+            "score" => match tokens.next() {
+                Some("cp") if let Some(val) = tokens.next().and_then(|v| i32::from_str(v).ok()) => {
+                    info.score = Some(UciScore::Cp(val));
                 }
-            }
+                Some("mate")
+                    if let Some(val) = tokens.next().and_then(|v| i32::from_str(v).ok()) =>
+                {
+                    info.score = Some(UciScore::Mate(val));
+                }
+                _ => {}
+            },
             "lowerbound" => {
                 info.score_bound = Some(ScoreBound::LowerBound);
             }
@@ -164,9 +158,8 @@ pub fn parse_info<'a>(rest: &'a str, raw: &'a str) -> UciInfo<'a> {
             }
             "string" => {
                 // Info string follows; remainder of rest line is string payload
-                if let Some(idx) = rest.find("string") {
-                    let str_val = rest[idx + "string".len()..].trim_start();
-                    info.string = Some(str_val);
+                if let Some((_, str_val)) = rest.split_once("string") {
+                    info.string = Some(str_val.trim_start());
                 }
                 break;
             }

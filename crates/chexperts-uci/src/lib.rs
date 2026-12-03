@@ -12,8 +12,8 @@ pub mod info;
 pub mod output;
 
 pub use command::{GoParams, PositionInitial, RegisterCommand, UciCommand};
-pub use info::{parse_info, ScoreBound, UciInfo, UciScore};
+pub use info::{ScoreBound, UciInfo, UciScore, parse_info};
 pub use output::{
-    parse_uci_line, CopyProtectionStatus, OptionType, RegistrationStatus, UciOptionDeclaration,
-    UciOutputLine,
+    CopyProtectionStatus, OptionType, RegistrationStatus, UciOptionDeclaration, UciOutputLine,
+    parse_uci_line,
 };

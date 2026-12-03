@@ -1,11 +1,11 @@
 //! Integration tests for engine backend lifecycle, commands, and cancellation.
 
 use std::collections::VecDeque;
-use std::sync::atomic::{AtomicBool, Ordering};
 use std::sync::Arc;
+use std::sync::atomic::{AtomicBool, Ordering};
 use tokio::sync::Mutex;
 
-use lichexternal_core::uci::{parse_uci_line, UciOutputLine};
+use chexperts_uci::{UciOutputLine, parse_uci_line};
 use lichexternal_daemon::backend::{BackendError, EngineBackend};
 
 /// In-memory mock engine backend to test protocol interactions deterministically.

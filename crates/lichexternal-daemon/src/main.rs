@@ -49,30 +49,29 @@ async fn main() -> anyhow::Result<()> {
             }
             (path, false)
         }
-        None => match Config::default_config_path() {
-            Some(path) => {
-                if !path.exists() {
-                    if let Some(parent) = path.parent() {
-                        let _ = std::fs::create_dir_all(parent);
-                    }
-                    const TEMPLATE: &str = include_str!("../../../config.example.toml");
-                    if let Err(e) = std::fs::write(&path, TEMPLATE) {
-                        eprintln!(
-                            "Configuration file not found at {} and failed to create default template: {e}",
-                            path.display()
-                        );
-                        std::process::exit(1);
-                    }
-                    (path, true)
-                } else {
-                    (path, false)
-                }
-            }
-            None => {
+        None => {
+            let Some(path) = Config::default_config_path() else {
                 eprintln!("Error: Could not determine standard config directory for your OS.");
                 std::process::exit(1);
+            };
+
+            if !path.exists() {
+                if let Some(parent) = path.parent() {
+                    let _ = std::fs::create_dir_all(parent);
+                }
+                const TEMPLATE: &str = include_str!("../../../config.example.toml");
+                if let Err(e) = std::fs::write(&path, TEMPLATE) {
+                    eprintln!(
+                        "Configuration file not found at {} and failed to create default template: {e}",
+                        path.display()
+                    );
+                    std::process::exit(1);
+                }
+                (path, true)
+            } else {
+                (path, false)
             }
-        },
+        }
     };
 
     if was_auto_created {

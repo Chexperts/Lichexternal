@@ -4,7 +4,7 @@
 //! On Unix systems, file permissions are restricted to `0600` (read/write by owner only).
 
 use anyhow::{Context, Result};
-use etcetera::base_strategy::{choose_base_strategy, BaseStrategy};
+use etcetera::base_strategy::{BaseStrategy, choose_base_strategy};
 use serde::{Deserialize, Serialize};
 use std::fs;
 use std::path::PathBuf;

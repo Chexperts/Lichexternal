@@ -13,6 +13,7 @@ path = "src/main.rs"
 
 [dependencies]
 lichexternal-core = { workspace = true }
+chexperts-uci = { workspace = true }
 serde = { workspace = true }
 serde_json = { workspace = true }
 tokio = { workspace = true, features = ["rt-multi-thread", "macros", "process", "io-util", "sync", "time", "signal"] }

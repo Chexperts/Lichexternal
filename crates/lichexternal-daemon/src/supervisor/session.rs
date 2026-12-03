@@ -6,11 +6,9 @@ use tokio::sync::watch;
 use tokio::time::sleep;
 use tracing::{debug, error, info, warn};
 
+use chexperts_uci::{GoParams, PositionInitial, UciCommand, UciOutputLine, parse_uci_line};
 use lichexternal_core::config::{BackendType, EngineConfig};
 use lichexternal_core::models::{AcquireResponse, EngineMetadata, UciVariant};
-use lichexternal_core::uci::{
-    parse_uci_line, GoParams, PositionInitial, UciCommand, UciOutputLine,
-};
 
 use crate::backend::{AnyBackend, EngineBackend, SocketBackend, StdioBackend};
 use crate::broker::{BrokerClient, BrokerError};
@@ -154,7 +152,7 @@ impl EngineSession {
                 None => {
                     return Err(anyhow::anyhow!(
                         "Engine process disconnected during UCI handshake"
-                    ))
+                    ));
                 }
             }
         }
@@ -183,7 +181,7 @@ impl EngineSession {
                 None => {
                     return Err(anyhow::anyhow!(
                         "Engine process disconnected waiting for readyok"
-                    ))
+                    ));
                 }
             }
         }
@@ -299,7 +297,7 @@ impl EngineSession {
                 None => {
                     return Err(anyhow::anyhow!(
                         "Engine disconnected waiting for readyok before position"
-                    ))
+                    ));
                 }
             }
         }
@@ -363,13 +361,11 @@ impl EngineSession {
 
                     let parsed = parse_uci_line(&line);
                     match parsed {
-                        UciOutputLine::Info(info) => {
-                            if let Some(d) = info.depth {
-                                self.set_state(SessionState::Analyzing {
-                                    work_id: work_id.clone(),
-                                    depth: Some(d),
-                                });
-                            }
+                        UciOutputLine::Info(info) if let Some(d) = info.depth => {
+                            self.set_state(SessionState::Analyzing {
+                                work_id: work_id.clone(),
+                                depth: Some(d),
+                            });
                         }
                         UciOutputLine::BestMove { best_move, ponder } => {
                             debug!(work_id = %work_id, best_move, ?ponder, "Engine completed search with bestmove");

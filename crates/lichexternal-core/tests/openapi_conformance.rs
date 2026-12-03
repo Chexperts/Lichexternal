@@ -30,7 +30,7 @@ fn test_official_list_external_engines_example_deserialization() {
 
     let content = fs::read_to_string(&example_path).expect("Failed to read example file");
     let yaml: serde_json::Value =
-        serde_yaml::from_str(&content).expect("Failed to parse YAML example");
+        serde_yml::from_str(&content).expect("Failed to parse YAML example");
     let json_value = yaml.get("value").expect("Missing 'value' field in example");
 
     let engines: Vec<EngineProfile> = serde_json::from_value(json_value.clone())
@@ -66,7 +66,7 @@ fn test_official_acquire_analysis_request_example_deserialization() {
 
     let content = fs::read_to_string(&example_path).expect("Failed to read example file");
     let yaml: serde_json::Value =
-        serde_yaml::from_str(&content).expect("Failed to parse YAML example");
+        serde_yml::from_str(&content).expect("Failed to parse YAML example");
     let json_value = yaml.get("value").expect("Missing 'value' field in example");
 
     let resp: AcquireResponse =

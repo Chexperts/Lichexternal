@@ -14,10 +14,5 @@ pub const VERSION: &str = env!("CARGO_PKG_VERSION");
 pub mod models;
 pub use models::*;
 
-#[cfg(feature = "uci")]
-pub use chexperts_uci as uci;
-#[cfg(feature = "uci")]
-pub use chexperts_uci::*;
-
 pub mod config;
 pub use config::*;

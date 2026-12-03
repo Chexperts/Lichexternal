@@ -13,4 +13,4 @@ Part of the **Chexperts** chess toolkit.
 - **100% UCI Specification (2000) Compliant**: Supports all GUI-to-Engine commands (`uci`, `debug`, `isready`, `setoption`, `register`, `ucinewgame`, `position`, `go`, `stop`, `ponderhit`, `quit`) and Engine-to-GUI responses (`id`, `uciok`, `readyok`, `bestmove`, `copyprotection`, `registration`, `info`, `option`).
 - **Zero-Copy Parsing**: Extracts string slices (`&'a str`) directly from line buffers with zero memory allocations on hot evaluation paths.
 - **`#![no_std]` Compatible**: Designed for constrained targets, WebAssembly, and embedded systems (requires `alloc`).
-- **Fast SIMD-accelerated Tokenization**: Optional acceleration with `memchr`.
+- **Fast Zero-Allocation Tokenization**: Highly optimized zero-copy iterator parsing.

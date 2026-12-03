@@ -4,7 +4,7 @@
 
 extern crate alloc;
 
-use crate::info::{parse_info, UciInfo};
+use crate::info::{UciInfo, parse_info};
 use alloc::vec::Vec;
 
 /// Copy protection status reported by copy-protected engines.
@@ -108,13 +108,11 @@ pub fn parse_uci_line(line: &str) -> UciOutputLine<'_> {
         return UciOutputLine::UciOk;
     }
 
-    if let Some(rest) = trimmed.strip_prefix("id ") {
-        if let Some(name) = rest.strip_prefix("name ") {
-            return UciOutputLine::IdName(name.trim());
-        }
-        if let Some(author) = rest.strip_prefix("author ") {
-            return UciOutputLine::IdAuthor(author.trim());
-        }
+    if let Some(name) = trimmed.strip_prefix("id name ") {
+        return UciOutputLine::IdName(name.trim());
+    }
+    if let Some(author) = trimmed.strip_prefix("id author ") {
+        return UciOutputLine::IdAuthor(author.trim());
     }
 
     if let Some(rest) = trimmed.strip_prefix("copyprotection ") {

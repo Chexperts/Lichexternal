@@ -13,9 +13,9 @@ use std::path::PathBuf;
 use tabled::settings::Style;
 use tabled::{Table, Tabled};
 
+use chexperts_uci::{UciOutputLine, parse_uci_line};
 use lichexternal_core::config::Config;
 use lichexternal_core::models::{CreateEngineRequest, UciVariant};
-use lichexternal_core::uci::{parse_uci_line, UciOutputLine};
 use lichexternal_daemon::backend::{EngineBackend, StdioBackend};
 use lichexternal_daemon::ipc::{IpcRequest, IpcResponse};
 use rest_client::LichessRestClient;
@@ -215,26 +215,24 @@ fn resolve_token(token_arg: Option<String>) -> Result<String, anyhow::Error> {
         return Ok(t);
     }
 
-    if let Ok(t) = std::env::var("LICHESS_API_TOKEN") {
-        if !t.trim().is_empty() {
-            return Ok(t);
-        }
+    if let Ok(t) = std::env::var("LICHESS_API_TOKEN")
+        && !t.trim().is_empty()
+    {
+        return Ok(t);
     }
 
-    if let Ok(Some(creds)) = credentials::load_credentials() {
-        if !creds.access_token.trim().is_empty() {
-            return Ok(creds.access_token);
-        }
+    if let Ok(Some(creds)) = credentials::load_credentials()
+        && !creds.access_token.trim().is_empty()
+    {
+        return Ok(creds.access_token);
     }
 
-    if let Some(cfg_path) = Config::default_config_path() {
-        if cfg_path.exists() {
-            if let Ok(config) = Config::load_from_path(&cfg_path) {
-                if let Some(t) = config.lichess_token {
-                    return Ok(t);
-                }
-            }
-        }
+    if let Some(cfg_path) = Config::default_config_path()
+        && cfg_path.exists()
+        && let Ok(config) = Config::load_from_path(&cfg_path)
+        && let Some(t) = config.lichess_token
+    {
+        return Ok(t);
     }
 
     Err(anyhow::anyhow!(
@@ -372,7 +370,7 @@ async fn main() -> anyhow::Result<()> {
             }
         }
         Commands::TestEngine { command, args } => {
-            println!("Testing engine UCI compliance: {} {:?}", command, args);
+            println!("Testing engine UCI compliance: {command} {args:?}");
 
             let mut backend = StdioBackend::spawn(&command, &args)?;
             println!("Spawning subprocess... [OK]");
@@ -385,20 +383,19 @@ async fn main() -> anyhow::Result<()> {
             let mut options = Vec::new();
 
             loop {
-                match backend.read_line().await? {
-                    Some(line) => match parse_uci_line(&line) {
-                        UciOutputLine::UciOk => break,
-                        UciOutputLine::IdName(n) => name = Some(n.to_string()),
-                        UciOutputLine::IdAuthor(a) => author = Some(a.to_string()),
-                        UciOutputLine::Option(opt) => {
-                            options.push(opt.name.to_string());
-                        }
-                        _ => {}
-                    },
-                    None => {
-                        eprintln!("Engine process exited before sending 'uciok'");
-                        std::process::exit(1);
+                let Some(line) = backend.read_line().await? else {
+                    eprintln!("Engine process exited before sending 'uciok'");
+                    std::process::exit(1);
+                };
+
+                match parse_uci_line(&line) {
+                    UciOutputLine::UciOk => break,
+                    UciOutputLine::IdName(n) => name = Some(n.to_string()),
+                    UciOutputLine::IdAuthor(a) => author = Some(a.to_string()),
+                    UciOutputLine::Option(opt) => {
+                        options.push(opt.name.to_string());
                     }
+                    _ => {}
                 }
             }
 
@@ -406,13 +403,12 @@ async fn main() -> anyhow::Result<()> {
 
             backend.send_command("isready").await?;
             loop {
-                match backend.read_line().await? {
-                    Some(line) if parse_uci_line(&line) == UciOutputLine::ReadyOk => break,
-                    Some(_) => continue,
-                    None => {
-                        eprintln!("Engine process exited before sending 'readyok'");
-                        std::process::exit(1);
-                    }
+                let Some(line) = backend.read_line().await? else {
+                    eprintln!("Engine process exited before sending 'readyok'");
+                    std::process::exit(1);
+                };
+                if parse_uci_line(&line) == UciOutputLine::ReadyOk {
+                    break;
                 }
             }
 
@@ -501,7 +497,9 @@ async fn main() -> anyhow::Result<()> {
                 println!("  Max Hash:        {} MiB", profile.max_hash);
                 if let Some(sec) = &profile.secret {
                     println!("  Provider Secret: {}", sec);
-                    println!("\nIMPORTANT: Add this provider_secret to your config.toml under [[engines]]!");
+                    println!(
+                        "\nIMPORTANT: Add this provider_secret to your config.toml under [[engines]]!"
+                    );
                 }
             }
             EngineSubcommand::Get {

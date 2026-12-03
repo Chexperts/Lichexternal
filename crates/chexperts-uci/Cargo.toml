@@ -13,9 +13,7 @@ keywords = ["chess", "uci", "engine", "parser", "zero-copy"]
 categories = ["games", "parser-implementations", "no-std"]
 
 [dependencies]
-memchr = { workspace = true, optional = true }
 
 [features]
-default = ["std", "memchr"]
-std = ["memchr?/std"]
-memchr = ["dep:memchr"]
+default = ["std"]
+std = []

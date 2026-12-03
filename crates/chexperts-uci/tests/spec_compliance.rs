@@ -6,7 +6,7 @@
 use chexperts_uci::command::{GoParams, PositionInitial, RegisterCommand, UciCommand};
 use chexperts_uci::info::{ScoreBound, UciScore};
 use chexperts_uci::output::{
-    parse_uci_line, CopyProtectionStatus, OptionType, RegistrationStatus, UciOutputLine,
+    CopyProtectionStatus, OptionType, RegistrationStatus, UciOutputLine, parse_uci_line,
 };
 
 // ============================================================================

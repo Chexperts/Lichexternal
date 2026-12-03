@@ -1,10 +1,10 @@
 //! IPC client connecting to a running `lichexternald` daemon.
 
-use interprocess::local_socket::tokio::Stream;
-use interprocess::local_socket::traits::tokio::Stream as _;
 use interprocess::local_socket::ToFsName;
 #[cfg(windows)]
 use interprocess::local_socket::ToNsName;
+use interprocess::local_socket::tokio::Stream;
+use interprocess::local_socket::traits::tokio::Stream as _;
 use std::path::Path;
 use tokio::io::{AsyncBufReadExt, AsyncWriteExt, BufReader};
 

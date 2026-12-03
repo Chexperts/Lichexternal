@@ -5,13 +5,13 @@ members = [
     "crates/lichexternal-daemon",
     "crates/lichexternal-cli",
 ]
-resolver = "2"
+resolver = "3"
 
 [workspace.package]
 version = "0.1.2"
 authors = ["Malix - Alix Brunet <alixbrunetcontact@gmail.com>"]
-edition = "2021"
-rust-version = "1.83"
+edition = "2024"
+rust-version = "1.100"
 license = "AGPL-3.0-or-later"
 repository = "https://github.com/Chexperts/Lichexternal"
 
@@ -37,7 +37,6 @@ lichexternal-core = { path = "crates/lichexternal-core" }
 serde = { version = "1.0", default-features = false, features = ["derive", "alloc"] }
 serde_json = { version = "1.0", default-features = false, features = ["alloc"] }
 thiserror = { version = "2.0", default-features = false }
-memchr = { version = "2.7", default-features = false }
 
 # Async runtime & networking (Daemon & CLI)
 tokio = { version = "1.40", default-features = false }
@@ -50,7 +49,6 @@ interprocess = { version = "2.2", default-features = false }
 etcetera = "0.8"
 clap = { version = "4.5", default-features = false, features = ["derive", "std", "help", "usage", "error-context"] }
 anstyle = "1.0"
-anstream = "0.6"
 tabled = { version = "0.17", default-features = false, features = ["derive", "std"] }
 toml = "0.8"
 tracing = "0.1"
@@ -66,4 +64,4 @@ ts-rs = "10.0"
 # Dev & testing
 wiremock = "0.6"
 tempfile = "3.12"
-serde_yaml = "0.9"
+serde_yml = "0.0.13"
