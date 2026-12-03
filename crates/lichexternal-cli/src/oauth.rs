@@ -5,7 +5,6 @@
 
 use anyhow::{Context, Result, bail};
 use oauth2::basic::BasicClient;
-use oauth2::reqwest::async_http_client;
 use oauth2::{
     AuthUrl, AuthorizationCode, ClientId, CsrfToken, PkceCodeChallenge, RedirectUrl, Scope,
     TokenResponse as _, TokenUrl,
@@ -53,13 +52,10 @@ pub async fn login_pkce(base_url: &str, client_id: &str) -> Result<(TokenDetails
     let redirect_url =
         RedirectUrl::new(redirect_url_str.clone()).context("Invalid redirect URI")?;
 
-    let client = BasicClient::new(
-        ClientId::new(client_id.to_string()),
-        None,
-        auth_url,
-        Some(token_url),
-    )
-    .set_redirect_uri(redirect_url);
+    let client = BasicClient::new(ClientId::new(client_id.to_string()))
+        .set_auth_uri(auth_url)
+        .set_token_uri(token_url)
+        .set_redirect_uri(redirect_url);
 
     // Generate PKCE challenge and CSRF token
     let (pkce_challenge, pkce_verifier) = PkceCodeChallenge::new_random_sha256();
@@ -98,10 +94,11 @@ pub async fn login_pkce(base_url: &str, client_id: &str) -> Result<(TokenDetails
             let auth_code = code_result.context("Failed to receive authorization code from callback")??;
             println!("✓ Authorization code received! Exchanging for access token...");
 
+            let http_client = oauth2::reqwest::Client::new();
             let token_res = client
                 .exchange_code(auth_code)
                 .set_pkce_verifier(pkce_verifier)
-                .request_async(async_http_client)
+                .request_async(&http_client)
                 .await
                 .context("Lichess OAuth token exchange request failed")?;
 
