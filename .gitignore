@@ -1,8 +1,20 @@
+# Rust / Cargo
+/target/
+**/*.rs.bk
+
 # Nix
 result
 result-*
-
-# Local Tooling
 .direnv/
-.envrc.local
+
+# IDE & OS
+.vscode/
+.idea/
+*.swp
+*.swo
+.DS_Store
+Thumbs.db
 .pre-commit-config.yaml
+
+# Generated bindings
+/bindings/
