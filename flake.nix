@@ -132,24 +132,27 @@
           # Windows cross-compilation package via MinGW (Linux hosts only)
           windowsPackage = lib.optionalAttrs pkgs.stdenv.hostPlatform.isLinux (
             let
-              mingwPkgs = pkgs.pkgsCross.mingwW64;
+              mingwPkgs = pkgs.pkgsCross.mingw-msvcrt-x86_64;
               craneLibWindows = (inputs.crane.mkLib mingwPkgs).overrideToolchain (_: rustToolchain);
-              windowsArtifacts = craneLibWindows.buildDepsOnly (
-                commonArgs
-                // {
-                  CARGO_BUILD_TARGET = "x86_64-pc-windows-gnu";
-                  nativeBuildInputs = [ mingwPkgs.buildPackages.stdenv.cc ];
-                  buildInputs = [ mingwPkgs.windows.pthreads ];
-                }
-              );
+              buildPlatformSuffix = lib.toLower pkgs.stdenv.buildPlatform.rust.cargoEnvVarTarget;
+              windowsCommonArgs = commonArgs // {
+                CARGO_BUILD_TARGET = "x86_64-pc-windows-gnu";
+                "CC_${buildPlatformSuffix}" = "cc";
+                "CXX_${buildPlatformSuffix}" = "cc";
+                AWS_LC_SYS_PREBUILT_NASM = 0;
+                CFLAGS = "-Wno-stringop-overflow -Wno-array-bounds -Wno-restrict";
+                CFLAGS_x86_64-pc-windows-gnu = "-I${mingwPkgs.windows.pthreads}/include";
+                nativeBuildInputs = with mingwPkgs.buildPackages; [
+                  nasm
+                  cmake
+                ];
+              };
+              windowsArtifacts = craneLibWindows.buildDepsOnly windowsCommonArgs;
             in
             craneLibWindows.buildPackage (
-              commonArgs
+              windowsCommonArgs
               // {
                 cargoArtifacts = windowsArtifacts;
-                CARGO_BUILD_TARGET = "x86_64-pc-windows-gnu";
-                nativeBuildInputs = [ mingwPkgs.buildPackages.stdenv.cc ];
-                buildInputs = [ mingwPkgs.windows.pthreads ];
                 doCheck = false;
                 pname = "lichexternal-windows";
                 inherit version;
