@@ -42,7 +42,6 @@
             perSystem =
               {
                 pkgs,
-                lib,
                 system,
                 ...
               }:
@@ -58,10 +57,6 @@
                 commonArgs = {
                   inherit src;
                   strictDeps = true;
-                  buildInputs = lib.optionals pkgs.stdenv.hostPlatform.isDarwin [
-                    pkgs.darwin.apple_sdk.frameworks.Security
-                    pkgs.darwin.apple_sdk.frameworks.SystemConfiguration
-                  ];
                 };
                 cargoArtifacts = craneLib.buildDepsOnly commonArgs;
               in
@@ -71,6 +66,7 @@
                     commonArgs
                     // {
                       inherit cargoArtifacts;
+                      nativeCheckInputs = [ pkgs.cacert ];
                       LICHESS_OPENAPI_SPEC = "${inputs.lichess-api}/doc/specs/lichess-api.yaml";
                     }
                   );
@@ -120,10 +116,6 @@
           commonArgs = {
             inherit src;
             strictDeps = true;
-            buildInputs = lib.optionals pkgs.stdenv.hostPlatform.isDarwin [
-              pkgs.darwin.apple_sdk.frameworks.Security
-              pkgs.darwin.apple_sdk.frameworks.SystemConfiguration
-            ];
           };
 
           cargoArtifacts = craneLib.buildDepsOnly commonArgs;
@@ -132,6 +124,7 @@
             commonArgs
             // {
               inherit cargoArtifacts version;
+              nativeCheckInputs = [ pkgs.cacert ];
               pname = "lichexternal";
             }
           );
