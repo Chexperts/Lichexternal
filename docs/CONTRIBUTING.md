@@ -1,10 +1,13 @@
-## Prerequisites
+# Contributing
 
-- [Nix](https://nixos.org/) with flakes enabled
-- [direnv](https://direnv.net/) + [nix-direnv](https://github.com/nix-community/nix-direnv) _(recommended)_
+_Thank you for contributing_
 
-## Development
+Tooling is based on Nix:
 
-- `direnv allow` (or `nix develop`) — enter the development shell and install git hooks
-- `nix fmt` — format tracked files
-- `nix flake check` — run all checks locally
+- Development: `nix develop`
+- Testing: `nix flake check`
+- Formatting: `nix fmt`
+- Updating: `nix flake update`
+
+
+

@@ -1,0 +1,31 @@
+[package]
+name = "lichexternal-cli"
+version.workspace = true
+authors.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+repository.workspace = true
+
+[[bin]]
+name = "lichext"
+path = "src/main.rs"
+
+[dependencies]
+lichexternal-core = { workspace = true }
+chexperts-uci = { workspace = true }
+lichexternal-daemon = { path = "../lichexternal-daemon" }
+serde = { workspace = true }
+serde_json = { workspace = true }
+reqwest = { workspace = true, features = ["rustls", "json"] }
+clap = { workspace = true }
+anstyle = { workspace = true }
+tabled = { workspace = true }
+interprocess = { workspace = true, features = ["tokio"] }
+tokio = { workspace = true, features = ["rt-multi-thread", "macros", "io-util", "net"] }
+anyhow = { workspace = true }
+etcetera = { workspace = true }
+open = { workspace = true }
+oauth2 = { workspace = true }
+url = { workspace = true }
+toml = { workspace = true }
